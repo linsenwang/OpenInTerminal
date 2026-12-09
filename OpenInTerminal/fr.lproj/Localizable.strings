@@ -37,3 +37,7 @@
 "pref.general.context_menu_use_submenu" = "Regrouper les éléments du menu contextuel dans un sous-menu";
 
 "pref.shortcuts_finder_only" = "Activer les raccourcis uniquement dans le Finder";
+"pref.shortcuts_excluded_apps" = "Désactiver les raccourcis dans ces apps";
+"pref.shortcuts_add_apps" = "Ajouter des apps";
+"pref.shortcuts_remove_app" = "Retirer l’app sélectionnée";
+"pref.shortcuts_no_excluded_apps" = "Aucune app sélectionnée";

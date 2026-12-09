@@ -743,14 +743,14 @@
             <objects>
                 <viewController title="Advanced" id="H3q-JS-Bu4" customClass="AdvancedPreferencesViewController" customModule="OpenInTerminal" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" id="pw0-CT-Gco">
-                        <rect key="frame" x="0.0" y="0.0" width="380" height="287"/>
+                        <rect key="frame" x="0.0" y="0.0" width="380" height="446"/>
                         <autoresizingMask key="autoresizingMask"/>
                         <subviews>
                             <stackView distribution="fill" orientation="vertical" alignment="leading" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="cTF-y0-mpo">
-                                <rect key="frame" x="20" y="20" width="340" height="247"/>
+                                <rect key="frame" x="20" y="20" width="340" height="406"/>
                                 <subviews>
                                     <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="9fR-JD-Uqd">
-                                        <rect key="frame" x="-2" y="231" width="67" height="16"/>
+                                        <rect key="frame" x="-2" y="390" width="67" height="16"/>
                                         <textFieldCell key="cell" lineBreakMode="clipping" title="Shortcuts" id="FpP-Q9-flS">
                                             <font key="font" metaFont="systemSemibold" size="13"/>
                                             <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
@@ -758,7 +758,7 @@
                                         </textFieldCell>
                                     </textField>
                                     <stackView distribution="fill" orientation="horizontal" alignment="top" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Blx-CX-ALw">
-                                        <rect key="frame" x="0.0" y="204" width="340" height="19"/>
+                                        <rect key="frame" x="0.0" y="363" width="340" height="19"/>
                                         <subviews>
                                             <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="ZQn-nx-aAX">
                                                 <rect key="frame" x="-2" y="3" width="196" height="16"/>
@@ -786,7 +786,7 @@
                                         </customSpacing>
                                     </stackView>
                                     <stackView distribution="fill" orientation="horizontal" alignment="top" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="bEn-Ey-rPa">
-                                        <rect key="frame" x="0.0" y="177" width="340" height="19"/>
+                                        <rect key="frame" x="0.0" y="336" width="340" height="19"/>
                                         <subviews>
                                             <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="PV3-X0-nd3">
                                                 <rect key="frame" x="-2" y="3" width="196" height="16"/>
@@ -817,7 +817,7 @@
                                         </customSpacing>
                                     </stackView>
                                     <stackView distribution="fill" orientation="horizontal" alignment="top" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="jFP-BA-QYL">
-                                        <rect key="frame" x="0.0" y="150" width="340" height="19"/>
+                                        <rect key="frame" x="0.0" y="309" width="340" height="19"/>
                                         <subviews>
                                             <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="2f4-ck-NPM">
                                                 <rect key="frame" x="-2" y="3" width="196" height="16"/>
@@ -848,12 +848,18 @@
                                         </customSpacing>
                                     </stackView>
                                     <button verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="Fnd-On-Chk">
-                                        <rect key="frame" x="0.0" y="126" width="219" height="16"/>
+                                        <rect key="frame" x="0.0" y="285" width="219" height="16"/>
                                         <buttonCell key="cell" type="check" title="Only activate shortcuts in Finder" bezelStyle="regularSquare" imagePosition="left" state="on" inset="2" id="Cel-Fnd-On">
                                             <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
                                             <font key="font" metaFont="system"/>
                                         </buttonCell>
                                     </button>
+                                    <customView translatesAutoresizingMaskIntoConstraints="NO" id="Exc-App-Vie">
+                                        <rect key="frame" x="0.0" y="126" width="340" height="151"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="151" id="Exc-App-Hgt"/>
+                                        </constraints>
+                                    </customView>
                                     <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="0uu-e7-m1W">
                                         <rect key="frame" x="-2" y="102" width="40" height="16"/>
                                         <textFieldCell key="cell" lineBreakMode="clipping" title="Reset" id="jcs-Ou-OZ2">
@@ -900,6 +906,7 @@
                                     </button>
                                 </subviews>
                                 <constraints>
+                                    <constraint firstItem="Exc-App-Vie" firstAttribute="width" secondItem="cTF-y0-mpo" secondAttribute="width" id="Exc-App-Wdt"/>
                                     <constraint firstItem="bEn-Ey-rPa" firstAttribute="width" secondItem="cTF-y0-mpo" secondAttribute="width" id="NeD-er-BKB"/>
                                     <constraint firstItem="Blx-CX-ALw" firstAttribute="width" secondItem="cTF-y0-mpo" secondAttribute="width" id="ajG-zO-m9g"/>
                                     <constraint firstItem="jFP-BA-QYL" firstAttribute="width" secondItem="cTF-y0-mpo" secondAttribute="width" id="b5p-C1-FRS"/>
@@ -915,8 +922,10 @@
                                     <integer value="1000"/>
                                     <integer value="1000"/>
                                     <integer value="1000"/>
+                                    <integer value="1000"/>
                                 </visibilityPriorities>
                                 <customSpacing>
+                                    <real value="3.4028234663852886e+38"/>
                                     <real value="3.4028234663852886e+38"/>
                                     <real value="3.4028234663852886e+38"/>
                                     <real value="3.4028234663852886e+38"/>
@@ -941,6 +950,7 @@
                         <outlet property="copyPathShortcut" destination="WBc-IR-x3y" id="tBb-rV-Cyb"/>
                         <outlet property="defaultEditorShortcut" destination="TL3-ol-bGi" id="F42-pz-UNZ"/>
                         <outlet property="defaultTerminalShortcut" destination="9ud-I5-Kam" id="l0e-EE-0qn"/>
+                        <outlet property="excludedAppsView" destination="Exc-App-Vie" id="Exc-App-Out"/>
                         <outlet property="finderOnlyCheckbox" destination="Fnd-On-Chk" id="Out-Fnd-Chk"/>
                         <outlet property="resetPreferencesButton" destination="qri-L6-ZRL" id="cHB-aG-Whi"/>
                     </connections>

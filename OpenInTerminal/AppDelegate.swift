@@ -19,10 +19,15 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     
     @IBOutlet weak var statusBarMenu: NSMenu!
     
-    var terminalShortcutAction: ShortcutAction?
-    var editorShortcutAction: ShortcutAction?
-    var copyPathShortcutAction: ShortcutAction?
-    var areShortcutsRegistered = false
+    private let shortcutCommands = [
+        (Constants.Key.defaultTerminalShortcut, #selector(openDefaultTerminal)),
+        (Constants.Key.defaultEditorShortcut, #selector(openDefaultEditor)),
+        (Constants.Key.copyPathShortcut, #selector(copyPathToClipboard))
+    ]
+    private var shortcutSettingsKeys: [String] {
+        shortcutCommands.map(\.0) + [Constants.Key.onlyActivateShortcutsInFinder, Constants.Key.shortcutExcludedApps]
+    }
+    private var registeredShortcutActions: [String: ShortcutAction] = [:]
     
     // MARK: - Lifecycle
     
@@ -39,8 +44,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         logw("macOS \(ProcessInfo().operatingSystemVersionString)")
         logw("OpenInTerminal Version \(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "")")
         
-        // bind global shortcuts
-        bindShortcuts()
+        updateShortcutRegistration()
         
         do {
             // check scripts and install them if needed
@@ -65,7 +69,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     }
     
     override func observeValue(forKeyPath keyPath: String?, of object: Any?, change: [NSKeyValueChangeKey : Any]?, context: UnsafeMutableRawPointer?) {
-        if keyPath == Constants.Key.onlyActivateShortcutsInFinder {
+        if let keyPath = keyPath, shortcutSettingsKeys.contains(keyPath) {
             updateShortcutRegistration()
             return
         }
@@ -164,10 +168,9 @@ extension AppDelegate {
                                  selector: #selector(copyPathToClipboard),
                                  notification: .copyPathToClipboard)
         
-        Defaults.addObserver(self, 
-                             forKeyPath: Constants.Key.onlyActivateShortcutsInFinder, 
-                             options: .new, 
-                             context: nil)
+        for key in shortcutSettingsKeys {
+            Defaults.addObserver(self, forKeyPath: key, options: .new, context: nil)
+        }
         NSWorkspace.shared.notificationCenter.addObserver(self, 
                                                           selector: #selector(activeAppDidChange), 
                                                           name: NSWorkspace.didActivateApplicationNotification, 
@@ -179,7 +182,9 @@ extension AppDelegate {
         OpenNotifier.removeObserver(observer: self, notification: .openDefaultEditor)
         OpenNotifier.removeObserver(observer: self, notification: .copyPathToClipboard)
         
-        Defaults.removeObserver(self, forKeyPath: Constants.Key.onlyActivateShortcutsInFinder)
+        for key in shortcutSettingsKeys {
+            Defaults.removeObserver(self, forKeyPath: key)
+        }
         NSWorkspace.shared.notificationCenter.removeObserver(self)
     }
     
@@ -272,49 +277,37 @@ extension AppDelegate {
     
     // MARK: - Global Shortcuts
     
-    func bindShortcuts() {
-        terminalShortcutAction = ShortcutAction(keyPath: Constants.Key.defaultTerminalShortcut, of: Defaults) { _ in
-            let appDelegate = NSApplication.shared.delegate as! AppDelegate
-            appDelegate.openDefaultTerminal()
-            return true
-        }
-        
-        editorShortcutAction = ShortcutAction(keyPath: Constants.Key.defaultEditorShortcut, of: Defaults) { _ in
-            let appDelegate = NSApplication.shared.delegate as! AppDelegate
-            appDelegate.openDefaultEditor()
-            return true
-        }
-        
-        copyPathShortcutAction = ShortcutAction(keyPath: Constants.Key.copyPathShortcut, of: Defaults) { _ in
-            let appDelegate = NSApplication.shared.delegate as! AppDelegate
-            appDelegate.copyPathToClipboard()
-            return true
-        }
-        
-        updateShortcutRegistration()
-    }
-    
     func updateShortcutRegistration() {
-        let shouldRegister: Bool
-        if DefaultsManager.shared.shouldOnlyActivateShortcutsInFinder {
-            shouldRegister = NSWorkspace.shared.frontmostApplication?.bundleIdentifier == "com.apple.finder"
-        } else {
-            shouldRegister = true
+        let frontmostID = NSWorkspace.shared.frontmostApplication?.bundleIdentifier?.lowercased()
+        let excludedApps = Defaults.stringArray(forKey: Constants.Key.shortcutExcludedApps) ?? []
+        let isExcluded = excludedApps.contains { $0.lowercased() == frontmostID }
+        let isOutsideFinder = DefaultsManager.shared.shouldOnlyActivateShortcutsInFinder && frontmostID != "com.apple.finder"
+        let canRegister = !isExcluded && !isOutsideFinder
+        let monitor = GlobalShortcutMonitor.shared
+
+        for (key, selector) in shortcutCommands {
+            let shortcut = canRegister ? configuredShortcut(forKey: key) : nil
+            let currentAction = registeredShortcutActions[key]
+            guard shortcut != currentAction?.shortcut else { continue }
+            if let currentAction = registeredShortcutActions.removeValue(forKey: key) {
+                monitor.removeAction(currentAction, forKeyEvent: .down)
+            }
+            if let shortcut = shortcut {
+                let action = ShortcutAction(shortcut: shortcut, target: self, action: selector, tag: 0)
+                monitor.addAction(action, forKeyEvent: .down)
+                registeredShortcutActions[key] = action
+            }
         }
-        
-        guard shouldRegister != areShortcutsRegistered else { return }
-        
-        if shouldRegister {
-            if let action = terminalShortcutAction, action.shortcut != nil { GlobalShortcutMonitor.shared.addAction(action, forKeyEvent: .down) }
-            if let action = editorShortcutAction, action.shortcut != nil { GlobalShortcutMonitor.shared.addAction(action, forKeyEvent: .down) }
-            if let action = copyPathShortcutAction, action.shortcut != nil { GlobalShortcutMonitor.shared.addAction(action, forKeyEvent: .down) }
-        } else {
-            if let action = terminalShortcutAction, action.shortcut != nil { GlobalShortcutMonitor.shared.removeAction(action, forKeyEvent: .down) }
-            if let action = editorShortcutAction, action.shortcut != nil { GlobalShortcutMonitor.shared.removeAction(action, forKeyEvent: .down) }
-            if let action = copyPathShortcutAction, action.shortcut != nil { GlobalShortcutMonitor.shared.removeAction(action, forKeyEvent: .down) }
+    }
+
+    private func configuredShortcut(forKey key: String) -> Shortcut? {
+        if let dictionary = Defaults.dictionary(forKey: key) {
+            return Shortcut(dictionary: dictionary)
         }
-        
-        areShortcutsRegistered = shouldRegister
+        if let data = Defaults.data(forKey: key) {
+            return try? NSKeyedUnarchiver.unarchivedObject(ofClass: Shortcut.self, from: data)
+        }
+        return nil
     }
 }
 

@@ -37,3 +37,7 @@
 "pref.general.context_menu_use_submenu" = "Agrupar los elementos del menú contextual en un submenú";
 
 "pref.shortcuts_finder_only" = "Activar los atajos solo en el Finder";
+"pref.shortcuts_excluded_apps" = "Desactivar los atajos en estas apps";
+"pref.shortcuts_add_apps" = "Añadir apps";
+"pref.shortcuts_remove_app" = "Quitar la app seleccionada";
+"pref.shortcuts_no_excluded_apps" = "Ninguna app seleccionada";

@@ -43,3 +43,7 @@
 "pref.general.context_menu_use_submenu" = "将右键菜单项归入子菜单";
 
 "pref.shortcuts_finder_only" = "仅在访达中激活快捷键";
+"pref.shortcuts_excluded_apps" = "在以下应用中禁用快捷键";
+"pref.shortcuts_add_apps" = "添加应用";
+"pref.shortcuts_remove_app" = "移除选中的应用";
+"pref.shortcuts_no_excluded_apps" = "未选择应用";

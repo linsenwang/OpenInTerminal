@@ -45,3 +45,7 @@
 "pref.general.context_menu_use_submenu" = "Kontextmenü-Einträge in einem Untermenü gruppieren";
 
 "pref.shortcuts_finder_only" = "Tastenkürzel nur im Finder aktivieren";
+"pref.shortcuts_excluded_apps" = "Tastenkürzel in diesen Apps deaktivieren";
+"pref.shortcuts_add_apps" = "Apps hinzufügen";
+"pref.shortcuts_remove_app" = "Ausgewählte App entfernen";
+"pref.shortcuts_no_excluded_apps" = "Keine Apps ausgewählt";

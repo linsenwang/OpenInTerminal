@@ -45,3 +45,7 @@
 "pref.general.context_menu_use_submenu" = "Bağlam menüsü öğelerini bir alt menüde grupla";
 
 "pref.shortcuts_finder_only" = "Kısayolları yalnızca Finder'da etkinleştir";
+"pref.shortcuts_excluded_apps" = "Bu uygulamalarda kısayolları devre dışı bırak";
+"pref.shortcuts_add_apps" = "Uygulama Ekle";
+"pref.shortcuts_remove_app" = "Seçili Uygulamayı Kaldır";
+"pref.shortcuts_no_excluded_apps" = "Uygulama seçilmedi";

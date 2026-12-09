@@ -45,3 +45,7 @@
 "pref.general.context_menu_use_submenu" = "컨텍스트 메뉴 항목을 하위 메뉴로 그룹화";
 
 "pref.shortcuts_finder_only" = "Finder에서만 단축키 활성화";
+"pref.shortcuts_excluded_apps" = "다음 앱에서 단축키 비활성화";
+"pref.shortcuts_add_apps" = "앱 추가";
+"pref.shortcuts_remove_app" = "선택한 앱 제거";
+"pref.shortcuts_no_excluded_apps" = "선택한 앱 없음";

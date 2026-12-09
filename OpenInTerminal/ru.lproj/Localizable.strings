@@ -37,3 +37,7 @@
 "pref.general.context_menu_use_submenu" = "Группировать пункты контекстного меню в подменю";
 
 "pref.shortcuts_finder_only" = "Активировать сочетания клавиш только в Finder";
+"pref.shortcuts_excluded_apps" = "Отключить сочетания клавиш в этих приложениях";
+"pref.shortcuts_add_apps" = "Добавить приложения";
+"pref.shortcuts_remove_app" = "Удалить выбранное приложение";
+"pref.shortcuts_no_excluded_apps" = "Приложения не выбраны";

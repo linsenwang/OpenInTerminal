@@ -27,6 +27,7 @@ struct Constants {
         static let defaultEditorShortcut = "OIT_DefaultEditorShortcut"
         static let copyPathShortcut = "OIT_CopyPathShortcut"
         static let onlyActivateShortcutsInFinder = "OnlyActivateShortcutsInFinder"
+        static let shortcutExcludedApps = "ShortcutExcludedApps"
     }
     
     static let PreferencesStoryboard = NSStoryboard(name: "Preferences", bundle: nil)

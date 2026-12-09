@@ -37,3 +37,7 @@
 "pref.general.context_menu_use_submenu" = "Raggruppa le voci del menu contestuale in un sottomenu";
 
 "pref.shortcuts_finder_only" = "Attiva le scorciatoie solo nel Finder";
+"pref.shortcuts_excluded_apps" = "Disattiva le scorciatoie in queste app";
+"pref.shortcuts_add_apps" = "Aggiungi app";
+"pref.shortcuts_remove_app" = "Rimuovi l’app selezionata";
+"pref.shortcuts_no_excluded_apps" = "Nessuna app selezionata";

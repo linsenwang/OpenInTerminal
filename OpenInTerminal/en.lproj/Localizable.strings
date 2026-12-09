@@ -40,6 +40,10 @@
 "pref.custom.menu.manually_input" = "Manually Input";
 
 "pref.shortcuts_finder_only" = "Only activate shortcuts in Finder";
+"pref.shortcuts_excluded_apps" = "Disable shortcuts in these apps";
+"pref.shortcuts_add_apps" = "Add Apps";
+"pref.shortcuts_remove_app" = "Remove Selected App";
+"pref.shortcuts_no_excluded_apps" = "No apps selected";
 
 "menu.submenu_title" = "Open in...";
 "pref.general.context_menu_use_submenu" = "Group context menu items into a submenu";
